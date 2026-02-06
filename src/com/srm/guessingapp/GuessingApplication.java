@@ -24,6 +24,7 @@ public class GuessingApplication {
         attempts = 0;
         hintCount = 0;
     }
+
     //UC2
     public void startGame() {
         System.out.println("🎮 Welcome to Number Guessing Game!");
@@ -57,6 +58,7 @@ public class GuessingApplication {
             }
         }
     }
+
     //uc3
     private void generateHint() {
         if (hintCount < MAX_HINTS) {
@@ -69,6 +71,7 @@ public class GuessingApplication {
             }
         }
     }
+
     //UC4
     private void saveResult(boolean isWon) {
         try {
@@ -79,9 +82,31 @@ public class GuessingApplication {
         } catch (IOException e) {
             System.out.println("Error saving game result.");
         }
+
+        //uc5
+        if (!isWon) {
+            System.out.println("Game Over! Number was: " + targetNumber);
+        }
+
+        saveResult(isWon);
+        restartGame();
     }
 
+    private void restartGame() {
+        System.out.print("\nDo you want to play again? (yes/no): ");
+        String choice = scanner.next();
 
+        if (choice.equalsIgnoreCase("yes")) {
+            new GuessingApplication().startGame();
+        } else {
+            System.out.println(" Thanks for playing!");
+            scanner.close();
+        }
+    }
 
+    public static void main(String[] args) {
+        GuessingApplication game = new GuessingApplication();
+        game.startGame();
+    }
 
 }
